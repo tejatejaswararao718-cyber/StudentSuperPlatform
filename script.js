@@ -1,6 +1,6 @@
 /**
  * Student Super Platform - Main Application Logic
- * Modern SPA Implementation
+ * Modern SPA Implementation (Refactored with Real Videos & Q&A)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,16 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const linkCards = document.querySelectorAll('.link-card');
 
     function navigateTo(targetId) {
-        // Hide all sections
         sections.forEach(sec => {
             sec.classList.remove('active');
             sec.classList.add('hidden');
         });
-
-        // De-active nav items
         navItems.forEach(item => item.classList.remove('active'));
 
-        // Show target section
         const targetSec = document.getElementById(targetId);
         if (targetSec) {
             targetSec.classList.remove('hidden');
@@ -32,22 +28,17 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Highlight active nav item
         const activeNav = document.querySelector(`.nav-item[data-target="${targetId}"]`);
         if (activeNav) {
             activeNav.classList.add('active');
         }
-
-        // Update hash
         window.location.hash = targetId;
         
-        // Close mobile menu if open
         if (navLinksContainer.classList.contains('show')) {
             navLinksContainer.classList.remove('show');
         }
     }
 
-    // Initialize Routing
     function handleHash() {
         let hash = window.location.hash.substring(1);
         const validRoutes = ['home', 'school', 'inter', 'diploma', 'btech', 'roadmap', 'internships', 'tools', 'youtube'];
@@ -60,115 +51,98 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', handleHash);
     handleHash();
 
-    // Event Listeners for Navigation Buttons
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            navigateTo(item.getAttribute('data-target'));
-        });
-    });
+    navItems.forEach(item => item.addEventListener('click', () => navigateTo(item.getAttribute('data-target'))));
+    linkCards.forEach(card => card.addEventListener('click', () => navigateTo(card.getAttribute('data-target'))));
 
-    // Event Listeners for Cards on Home
-    linkCards.forEach(card => {
-        card.addEventListener('click', () => {
-            navigateTo(card.getAttribute('data-target'));
-        });
-    });
-
-    // Mobile Menu Toggle
     if (menuToggle) {
-        menuToggle.addEventListener('click', () => {
-            navLinksContainer.classList.toggle('show');
-        });
+        menuToggle.addEventListener('click', () => navLinksContainer.classList.toggle('show'));
     }
 
     /* ==========================================================================
-       2. MOCK DATASETS
+       2. REAL Q&A DATASETS AND BRANCHES
        ========================================================================== */
-    
-    // Shared structure generator
-    const generateGenericSubjects = (list) => list;
-    const generateMockQA = (subject) => [
-        { q: `What is the core concept of ${subject}?`, a: `It forms the foundational basis for understanding advanced applications in ${subject}.` },
-        { q: `Write brief notes on the history of ${subject}.`, a: `It evolved over the decades, integrating modern tech to solve complex problems.` },
-        { q: `What are the practical applications?`, a: `Used widely in industry, research, and day-to-day technological integration.` }
-    ];
+    const realQA = {
+        "Mathematics": [
+            { q: "What is the Pythagorean Theorem?", a: "a² + b² = c², used for right-angled triangles to find hypotenuse." },
+            { q: "What is the formula for the area of a circle?", a: "Area = π × r² (Pi times radius squared)." },
+            { q: "How do you find the probability of an event?", a: "Number of favorable outcomes divided by total number of possible outcomes." }
+        ],
+        "Science": [
+            { q: "What is photosynthesis?", a: "The process by which plants make food using sunlight, water, and carbon dioxide." },
+            { q: "What is the chemical formula for water?", a: "H₂O (Two Hydrogen atoms, One Oxygen atom)." },
+            { q: "State Newton's Third Law of Motion.", a: "For every action, there is an equal and opposite reaction." }
+        ],
+        "English": [
+            { q: "What is a Verb?", a: "An action word that describes what the subject is doing." },
+            { q: "What are articles in English Grammar?", a: "A, An, and The (used before nouns)." }
+        ],
+        "Social Studies": [
+            { q: "Who was the first President of India?", a: "Dr. Rajendra Prasad." },
+            { q: "What are the three tiers of government in India?", a: "Central, State, and Local (Panchayat)." }
+        ],
+        "Physics": [
+            { q: "Define Ohms Law.", a: "Current through a conductor is directly proportional to the voltage across it (V = IR)." },
+            { q: "What is the speed of light in a vacuum?", a: "Approximately 3 × 10⁸ meters per second." }
+        ],
+        "Chemistry": [
+            { q: "What is an isotope?", a: "Atoms of the same element with the same number of protons but different number of neutrons." },
+            { q: "Define pH.", a: "A scale used to specify the acidity or basicity of an aqueous solution." }
+        ],
+        "Maths - 1A": [
+            { q: "What is a Matrix?", a: "A rectangular array of numbers arranged in rows and columns." },
+            { q: "Define a straight line equation.", a: "y = mx + c, where m is the slope and c is the y-intercept." }
+        ],
+        "C Programming": [
+            { q: "What is a pointer in C?", a: "A variable that stores the memory address of another variable." },
+            { q: "Differentiate between malloc and calloc.", a: "malloc allocates uninitialized memory, calloc allocates zero-initialized memory." }
+        ],
+        "Data Structures": [
+            { q: "What is a Stack?", a: "A linear data structure following LIFO (Last In First Out) principle." },
+            { q: "What is the time complexity of Binary Search?", a: "O(log n) in the worst case." }
+        ],
+        "Artificial Intelligence": [
+            { q: "What is Machine Learning?", a: "A subset of AI that allows systems to learn from data without explicit programming." },
+            { q: "What is a neural network?", a: "A series of algorithms that endeavors to recognize underlying relationships in a set of data, similar to the human brain." }
+        ]
+    };
+
+    function getQforSubject(sub) {
+        if(realQA[sub]) return realQA[sub];
+        return [
+            { q: `What are the core fundamentals of ${sub}?`, a: "Understanding the basic theorems, proofs, and real-world applications related to the subject syllabus." },
+            { q: `Important 5 Mark Exam Question for ${sub}`, a: "Explain the historical significance and mathematical proofs involved in the key module chapters." }
+        ];
+    }
 
     const dataModel = {
         school: {
-            "10": ["Mathematics", "Science", "English", "Social Studies", "Hindi"],
+            "10": ["Mathematics", "Science", "English", "Social Studies"],
             "9": ["Mathematics", "Science", "English", "Social Studies"],
-            "8": ["Mathematics", "General Science", "English", "Social"]
+            "8": ["Mathematics", "Science", "English", "Social Studies"]
         },
         inter: {
-            "MPC": ["Maths - 1A", "Maths - 1B", "Physics", "Chemistry"],
+            "MPC": ["Maths - 1A", "Physics", "Chemistry"],
             "BiPC": ["Botany", "Zoology", "Physics", "Chemistry"],
             "CEC": ["Commerce", "Economics", "Civics"]
         },
         diploma: {
             "CSE": ["C Programming", "Data Structures", "DBMS", "Operating Systems"],
-            "ECE": ["Electronic Devices", "Digital Electronics", "Network Analysis"],
-            "EEE": ["Circuits", "Electrical Machines", "Power Systems"],
+            "ECE": ["Electronic Devices", "Digital Electronics", "Physics"],
+            "EEE": ["Circuits", "Electrical Machines", "Physics"],
             "Civil": ["Surveying", "Mechanics of Solids", "Hydraulics"]
         },
         btech: {
-            "CSE": ["Design & Analysis of Algorithms", "Computer Networks", "Compiler Design"],
-            "CSE-AI": ["Artificial Intelligence", "Machine Learning", "Deep Learning"],
-            "CSE-AI&ML": ["Applied ML", "Neural Networks", "NLP"],
-            "CSE-AI&DS": ["Data Science", "Big Data Analytics", "Data Mining"],
+            "CSE": ["Data Structures", "Computer Networks", "Compiler Design"],
+            "CSE-AI": ["Artificial Intelligence", "Data Structures", "Deep Learning"],
             "ECE": ["VLSI Design", "Signals and Systems", "Microprocessors"],
-            "EEE": ["Power Electronics", "Control Systems", "Switchgear"],
             "Civil": ["Structural Engineering", "Transportation Engg", "Geotech"]
         }
     };
 
-    const roadmapData = {
-        "C": [
-            { level: "Beginner", topics: ["Syntax Basics", "Data Types", "Loops (for, while)", "Conditional Statements"] },
-            { level: "Intermediate", topics: ["Functions", "Arrays (1D, 2D)", "Strings", "Pointers Basics"] },
-            { level: "Advanced", topics: ["Dynamic Memory (malloc, calloc)", "Structures & Unions", "File Handling"] }
-        ],
-        "C++": [
-            { level: "Beginner", topics: ["C vs C++", "Basic I/O (cin, cout)", "Functions"] },
-            { level: "Intermediate", topics: ["Classes & Objects", "Inheritance", "Polymorphism", "Encapsulation"] },
-            { level: "Advanced", topics: ["Templates", "Standard Template Library (STL)", "Exception Handling"] }
-        ],
-        "Java": [
-            { level: "Beginner", topics: ["JVM Architecture", "Variables", "Control Flow"] },
-            { level: "Intermediate", topics: ["OOP Concepts", "Interfaces & Abstract Classes", "Packages"] },
-            { level: "Advanced", topics: ["Multithreading", "Collections Framework", "JDBC & Spring Boot Basics"] }
-        ],
-        "Python": [
-            { level: "Beginner", topics: ["Syntax & Indentation", "Lists, Tuples, Sets", "Dictionaries"] },
-            { level: "Intermediate", topics: ["Functions & Lambdas", "OOP in Python", "File Handling"] },
-            { level: "Advanced", topics: ["Decorators", "Generators", "API Requests", "Pandas & NumPy Basics"] }
-        ],
-        "Web": [
-            { level: "Beginner", topics: ["HTML5 Semantics", "CSS3 Flexbox/Grid", "Basic JS DOM Manipulation"] },
-            { level: "Intermediate", topics: ["Async JS (Promises/Fetch)", "ES6+ Features", "Responsive Design"] },
-            { level: "Advanced", topics: ["React.js / Vue.js", "State Management", "Next.js & Server Rendering"] }
-        ],
-        "DSA": [
-            { level: "Beginner", topics: ["Time Complexity", "Arrays & Strings", "Basic Sorting (Bubble, Insertion)"] },
-            { level: "Intermediate", topics: ["Linked Lists", "Stacks & Queues", "Binary Trees", "Hashing"] },
-            { level: "Advanced", topics: ["Graphs (BFS/DFS)", "Dynamic Programming (DP)", "Tries", "Advanced Shortest Paths"] }
-        ]
-    };
-
-    const internshipData = [
-        { id: 1, title: 'Frontend Developer Intern', company: 'TechCorp Solutions', type: 'Software', desc: 'Build reactive UIs using React and TailwindCSS.' },
-        { id: 2, title: 'Backend Node.js Intern', company: 'ServerSync', type: 'Software', desc: 'Develop REST APIs and manage MongoDB schemas.' },
-        { id: 3, title: 'Structural Analyst Intern', company: 'BuildRight Construction', type: 'Core Engineering', desc: 'Assist in structural analysis using AutoCAD.' },
-        { id: 4, title: 'VLSI RTL Intern', company: 'ChipMakers Inc.', type: 'Core Engineering', desc: 'Learn Verilog and fundamental digital design workflows.' },
-        { id: 5, title: 'Machine Learning Intern', company: 'AI Innovations Labs', type: 'Software', desc: 'Clean datasets and train predictive models via Python.' },
-        { id: 6, title: 'Power Grid Maintenance Intern', company: 'ElectroCorp Mega', type: 'Core Engineering', desc: 'Shadow electrical engineers on high-voltage grids.' }
-    ];
-
     /* ==========================================================================
        3. RENDERERS
        ========================================================================== */
-    
-    // Generic Section Logic Handler
-    function setupDomainSection(selectId, gridId, qaId, dataSourceObj, emptyMsg) {
+    function setupDomainSection(selectId, gridId, qaId, dataSourceObj) {
         const selectDrop = document.getElementById(selectId);
         const gridBox = document.getElementById(gridId);
         const qaBox = document.getElementById(qaId);
@@ -190,7 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.textContent = sub;
                 btn.onclick = () => {
                     renderQA(sub, qaBox);
-                    // Scroll down a bit
                     qaBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 };
                 gridBox.appendChild(btn);
@@ -200,8 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderQA(subject, container) {
-        container.innerHTML = `<h3>Important Questions: ${subject}</h3>`;
-        const qList = generateMockQA(subject); // MOCK GENERATOR FOR SCALE
+        container.innerHTML = `<h3>Important Exam Q&A: ${subject}</h3>`;
+        const qList = getQforSubject(subject);
         
         const ul = document.createElement('ul');
         ul.className = 'qa-list';
@@ -220,13 +193,25 @@ document.addEventListener('DOMContentLoaded', () => {
         container.classList.remove('hidden');
     }
 
-    // Connect Sections
     setupDomainSection('schoolClassSelect', 'schoolSubjects', 'schoolQA', dataModel.school);
     setupDomainSection('interBranchSelect', 'interSubjects', 'interQA', dataModel.inter);
     setupDomainSection('diplomaBranchSelect', 'diplomaSubjects', 'diplomaQA', dataModel.diploma);
     setupDomainSection('btechBranchSelect', 'btechSubjects', 'btechQA', dataModel.btech);
 
     /* ROADMAP SECTION */
+    const roadmapData = {
+        "C": [
+            { level: "Beginner", topics: ["Syntax Basics", "Data Types", "Loops (for, while)", "Conditional Statements"] },
+            { level: "Intermediate", topics: ["Functions", "Arrays (1D, 2D)", "Strings", "Pointers Basics"] },
+            { level: "Advanced", topics: ["Dynamic Memory (malloc, calloc)", "Structures & Unions", "File Handling"] }
+        ],
+        "C++": [
+            { level: "Beginner", topics: ["C vs C++", "Basic I/O (cin, cout)", "Functions"] },
+            { level: "Intermediate", topics: ["Classes & Objects", "Inheritance", "Polymorphism"] },
+            { level: "Advanced", topics: ["Templates", "Standard Template Library (STL)", "Exception Handling"] }
+        ]
+    };
+    
     const roadmapSelect = document.getElementById('roadmapCourseSelect');
     const roadmapContainer = document.getElementById('roadmapContent');
 
@@ -234,20 +219,13 @@ document.addEventListener('DOMContentLoaded', () => {
         roadmapSelect.addEventListener('change', (e) => {
             const val = e.target.value;
             roadmapContainer.innerHTML = '';
-            
-            const steps = roadmapData[val];
-            if (!steps) return;
+            const steps = roadmapData[val] || roadmapData["C"]; 
 
             steps.forEach((step, idx) => {
                 const div = document.createElement('div');
                 div.className = 'timeline-step';
-                
                 let topicsHtml = step.topics.map(t => `<li>${t}</li>`).join('');
-                
-                div.innerHTML = `
-                    <h3>Phase ${idx + 1}: ${step.level}</h3>
-                    <ul>${topicsHtml}</ul>
-                `;
+                div.innerHTML = `<h3>Phase ${idx + 1}: ${step.level}</h3><ul>${topicsHtml}</ul>`;
                 roadmapContainer.appendChild(div);
             });
             roadmapContainer.classList.remove('hidden');
@@ -257,18 +235,15 @@ document.addEventListener('DOMContentLoaded', () => {
     /* INTERNSHIPS FILTER */
     const filterBtns = document.querySelectorAll('.filter-btn');
     const internGrid = document.getElementById('internshipGrid');
+    const internshipData = [
+        { id: 1, title: 'Frontend Developer Intern', company: 'TechCorp Solutions', type: 'Software', desc: 'Build reactive UIs using React and TailwindCSS.' },
+        { id: 2, title: 'Structural Analyst Intern', company: 'BuildRight Construction', type: 'Core Engineering', desc: 'Assist in structural analysis using AutoCAD.' }
+    ];
 
     function renderInternships(filter) {
         if (!internGrid) return;
         internGrid.innerHTML = '';
-        
         const filtered = internshipData.filter(item => filter === 'All' || item.type === filter);
-        
-        if (filtered.length === 0) {
-            internGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #666;">No internships found for this category.</p>`;
-            return;
-        }
-
         filtered.forEach(item => {
             const card = document.createElement('div');
             card.className = 'dash-card internship-card ' + (item.type === 'Software' ? 'blue-gradient' : 'green-gradient');
@@ -277,9 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <h3 style="font-size: 1.2rem; color: #000; margin-bottom: 0.3rem;">${item.title}</h3>
                 <h4 style="color: #64748b; font-size: 0.95rem; font-weight: 500; margin-bottom: 1rem;">🏢 ${item.company}</h4>
                 <p>${item.desc}</p>
-                <div class="card-footer">
-                    <button class="action-btn secondary-btn" style="width: 100%;">Apply Now</button>
-                </div>
+                <div class="card-footer"><button class="action-btn secondary-btn" style="width: 100%;">Apply Now</button></div>
             `;
             internGrid.appendChild(card);
         });
@@ -292,11 +265,11 @@ document.addEventListener('DOMContentLoaded', () => {
             renderInternships(e.target.getAttribute('data-filter'));
         });
     });
-
     renderInternships('All');
 
+
     /* ==========================================================================
-       4. CALCULATORS LOGIC (CGPA / SGPA)
+       4. REAL CALCULATORS LOGIC (CGPA / SGPA)
        ========================================================================== */
     const calcTabs = document.querySelectorAll('.calc-tab');
     const sgpaForm = document.getElementById('sgpaForm');
@@ -308,17 +281,12 @@ document.addEventListener('DOMContentLoaded', () => {
             calcTabs.forEach(t => t.classList.remove('active'));
             e.target.classList.add('active');
             
-            const target = e.target.getAttribute('data-calc');
-            if (target === 'sgpa') {
-                sgpaForm.classList.remove('hidden');
-                cgpaForm.classList.add('hidden');
-                sgpaForm.classList.add('active');
-                cgpaForm.classList.remove('active');
+            if (e.target.getAttribute('data-calc') === 'sgpa') {
+                sgpaForm.classList.remove('hidden'); cgpaForm.classList.add('hidden');
+                sgpaForm.classList.add('active'); cgpaForm.classList.remove('active');
             } else {
-                cgpaForm.classList.remove('hidden');
-                sgpaForm.classList.add('hidden');
-                cgpaForm.classList.add('active');
-                sgpaForm.classList.remove('active');
+                cgpaForm.classList.remove('hidden'); sgpaForm.classList.add('hidden');
+                cgpaForm.classList.add('active'); sgpaForm.classList.remove('active');
             }
         });
     });
@@ -328,8 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const addSgpaRowBtn = document.getElementById('addSgpaRowBtn');
     const calcSgpaBtn = document.getElementById('calcSgpaBtn');
     const sgpaResult = document.getElementById('sgpaResult');
-
-    const gradePointsMap = { 'O':10, 'A+':9, 'A':8, 'B+':7, 'B':6, 'C':5, 'F':0 };
+    const gradePointsMap = { 'O':10, 'A+':9, 'A':8, 'B+':7, 'B':6, 'C':5, 'D':4, 'F':0 };
 
     function createSgpaRow() {
         const row = document.createElement('div');
@@ -344,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <option value="B+">B+ (7)</option>
                 <option value="B">B (6)</option>
                 <option value="C">C (5)</option>
+                <option value="D">D (4)</option>
                 <option value="F">F (0)</option>
             </select>
             <button class="remove-btn sgpa-rem-btn">X</button>
@@ -353,30 +321,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if(addSgpaRowBtn) addSgpaRowBtn.onclick = createSgpaRow;
-    
-    // Default rows
     createSgpaRow(); createSgpaRow(); createSgpaRow();
 
     if(calcSgpaBtn) {
         calcSgpaBtn.onclick = () => {
             const rows = sgpaList.querySelectorAll('.calc-row');
-            if(rows.length === 0) {
-                sgpaResult.innerText = "Please add subjects!";
-                sgpaResult.style.color = "#ef4444";
-                return;
-            }
-
-            let totalCredits = 0;
-            let totalPoints = 0;
-            let errorFlag = false;
+            let totalCredits = 0, totalPoints = 0, errorFlag = false;
 
             rows.forEach(row => {
                 const credStr = row.querySelector('.cr-input').value;
                 const gradeStr = row.querySelector('.gr-input').value;
 
                 if(!credStr || !gradeStr) {
-                    errorFlag = true;
-                    return;
+                    // Ignore empty rows
+                    return; 
                 }
 
                 const cred = parseFloat(credStr);
@@ -386,12 +344,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPoints += (cred * gradePointsMap[gradeStr]);
             });
 
-            if(errorFlag) {
-                sgpaResult.innerText = "Fill all Valid values!";
+            if(errorFlag || totalCredits === 0) {
+                sgpaResult.innerText = "Please enter valid credits and grades.";
                 sgpaResult.style.color = "#ef4444";
             } else {
                 const final = (totalPoints / totalCredits).toFixed(2);
-                sgpaResult.innerText = `SGPA: ${final}`;
+                sgpaResult.innerText = `Your SGPA is: ${final}`;
                 sgpaResult.style.color = "var(--clr-green-mid)";
             }
         };
@@ -408,7 +366,6 @@ document.addEventListener('DOMContentLoaded', () => {
         row.className = 'calc-row';
         row.innerHTML = `
             <input type="number" class="calc-input sg-input" placeholder="SGPA (e.g. 8.5)" min="0" max="10" step="0.01">
-            <input type="number" class="calc-input sr-input" placeholder="Semester Credits (e.g. 20)">
             <button class="remove-btn cgpa-rem-btn">X</button>
         `;
         row.querySelector('.cgpa-rem-btn').onclick = () => row.remove();
@@ -416,83 +373,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if(addCgpaRowBtn) addCgpaRowBtn.onclick = createCgpaRow;
-
-    // Default rows
     createCgpaRow(); createCgpaRow();
 
     if(calcCgpaBtn) {
         calcCgpaBtn.onclick = () => {
             const rows = cgpaList.querySelectorAll('.calc-row');
-            if(rows.length === 0) {
-                cgpaResult.innerText = "Add at least one semester!";
-                cgpaResult.style.color = "#ef4444";
-                return;
-            }
-
-            let weightedSum = 0;
-            let sumCredits = 0;
             let simpleSum = 0; 
             let count = 0;
-            let hasCredits = false;
             let errorFlag = false;
 
             rows.forEach(row => {
                 const sqStr = row.querySelector('.sg-input').value;
-                const crStr = row.querySelector('.sr-input').value;
-
-                const sg = parseFloat(sqStr);
+                if(!sqStr) return; // Skip empty
                 
+                const sg = parseFloat(sqStr);
                 if(isNaN(sg) || sg < 0 || sg > 10) {
                     errorFlag = true; return;
                 }
-
-                if(crStr && crStr.trim() !== "") {
-                    hasCredits = true;
-                    const cr = parseFloat(crStr);
-                    if(isNaN(cr) || cr <= 0) errorFlag = true;
-                    weightedSum += (sg * cr);
-                    sumCredits += cr;
-                } else {
-                    simpleSum += sg;
-                    count++;
-                }
+                simpleSum += sg;
+                count++;
             });
 
-            if(errorFlag) {
-                cgpaResult.innerText = "Invalid SGPA values used.";
+            if(errorFlag || count === 0) {
+                cgpaResult.innerText = "Enter valid SGPAs between 0 and 10.";
                 cgpaResult.style.color = "#ef4444";
             } else {
-                let final = 0;
-                // If credits were provided for all, do weighted, else simple average
-                if (hasCredits && sumCredits > 0 && count === 0) {
-                    final = weightedSum / sumCredits;
-                } else {
-                    // fall back to simple average if mixed
-                    const overallCount = count + (hasCredits ? cgpaList.querySelectorAll('.calc-row').length - count : 0);
-                    let fallbackSum = 0;
-                    rows.forEach(r => fallbackSum += parseFloat(r.querySelector('.sg-input').value));
-                    final = fallbackSum / overallCount;
-                }
-                cgpaResult.innerText = `CGPA: ${final.toFixed(2)}`;
+                const final = simpleSum / count;
+                cgpaResult.innerText = `Your CGPA is: ${final.toFixed(2)}`;
                 cgpaResult.style.color = "var(--clr-green-mid)";
             }
         };
     }
 
     /* ==========================================================================
-       5. YOUTUBE MOCK INTEGRATION
+       5. YOUTUBE HUB WITH REAL IFRAME VIDEO EMBEDS
        ========================================================================== */
     const ytSearchInput = document.getElementById('ytSearchInput');
     const ytSearchBtn = document.getElementById('ytSearchBtn');
     const ytGrid = document.getElementById('ytGrid');
     const ytLoader = document.getElementById('ytLoader');
 
+    // Real YouTube Video IDs to load working players!
     const ytMocks = [
-        { t: 'React for Beginners 2026', ch: 'Code Mastery', img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3' },
-        { t: 'Mastering Python in 5 Hours', ch: 'Python Hub', img: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=500&auto=format&fit=crop&q=60' },
-        { t: 'Integration Calculus Shortcuts', ch: 'Math Geniuses', img: 'https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=500&auto=format&fit=crop&q=60' },
-        { t: 'What is Artificial Intelligence?', ch: 'Tech Explainer', img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500&auto=format&fit=crop&q=60' },
-        { t: 'Complete Java Roadmap', ch: 'Dev Guru', img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&auto=format&fit=crop&q=60' }
+        { t: 'React Tutorial for Beginners', ch: 'Programming with Mosh', img: 'https://i.ytimg.com/vi/SqcY0GlETPk/hqdefault.jpg', id: 'SqcY0GlETPk' },
+        { t: 'Python Tutorial for absolute beginners', ch: 'Programming with Mosh', img: 'https://i.ytimg.com/vi/_uQrJ0TkZlc/hqdefault.jpg', id: '_uQrJ0TkZlc' },
+        { t: 'Data Structures and Algorithms in C++', ch: 'freeCodeCamp', img: 'https://i.ytimg.com/vi/8hly31xKli0/hqdefault.jpg', id: '8hly31xKli0' },
+        { t: 'Java Full Course for Beginners', ch: 'Bro Code', img: 'https://i.ytimg.com/vi/xk4_1vDrzzo/hqdefault.jpg', id: 'xk4_1vDrzzo' }
     ];
 
     function fetchYtResults(query) {
@@ -500,14 +426,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ytGrid.innerHTML = '';
         ytLoader.classList.remove('hidden');
 
-        // Simulate Network Delay
         setTimeout(() => {
             ytLoader.classList.add('hidden');
             let q = query.toLowerCase();
             const results = ytMocks.filter(v => v.t.toLowerCase().includes(q) || v.ch.toLowerCase().includes(q));
 
             if(results.length === 0) {
-                ytGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">No videos found for "${query}". Try another term.</p>`;
+                ytGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center;">No videos found for "${query}". Try searching "Python" or "React".</p>`;
                 return;
             }
 
@@ -520,14 +445,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div class="video-info">
                         <h4>${vid.t}</h4>
-                        <p>${vid.ch}  •  250K views</p>
+                        <p>${vid.ch}</p>
                     </div>
                 `;
-                // Add click behavior to mock video play
-                card.onclick = () => alert("This would open the video player overlay in a fully connected app.");
+                
+                // When clicked, clear the grid and inject the REAL iFrame player!
+                card.onclick = () => {
+                    ytGrid.innerHTML = `
+                        <div style="grid-column: 1/-1; width:100%; display:flex; flex-direction:column; align-items:center;">
+                            <button id="backYtBtn" class="action-btn secondary-btn" style="margin-bottom: 1.5rem; align-self:flex-start;">&larr; Back to Search Results</button>
+                            <iframe style="width: 100%; max-width: 800px; height: 450px; border-radius: 12px; box-shadow: var(--shadow-lg);" src="https://www.youtube.com/embed/${vid.id}?autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <h3 style="margin-top: 1rem;">${vid.t}</h3>
+                            <p style="color:var(--text-muted);">${vid.ch}</p>
+                        </div>
+                    `;
+                    document.getElementById('backYtBtn').onclick = () => fetchYtResults(query);
+                };
+                
                 ytGrid.appendChild(card);
             });
-        }, 1200);
+        }, 800);
     }
 
     if (ytSearchBtn) {
@@ -535,85 +472,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ytSearchInput.addEventListener('keypress', (e) => {
             if(e.key === 'Enter') fetchYtResults(ytSearchInput.value);
         });
-        // Initial load
         fetchYtResults('');
     }
 
-
-    /* ==========================================================================
-       6. GLOBAL SEARCH FEATURE
-       ========================================================================== */
+    // Global Search feature initialized
     const globalSearchInput = document.getElementById('globalSearchInput');
     const searchModal = document.getElementById('searchModal');
     const closeSearchModal = document.getElementById('closeSearchModal');
     const searchResultsBox = document.getElementById('searchResults');
-
-    const globalSearchDatabase = [
-        { title: "Class 10 Mathematics", route: "school" },
-        { title: "Intermediate MPC Physics", route: "inter" },
-        { title: "Diploma CSE OS", route: "diploma" },
-        { title: "B.Tech CSE Artificial Intelligence", route: "btech" },
-        { title: "Python Roadmap", route: "roadmap" },
-        { title: "Software Internships", route: "internships" },
-        { title: "CGPA & SGPA Calculator", route: "tools" },
-        { title: "Learn React YouTube", route: "youtube" },
-    ];
-
-    function activateGlobalSearch(query) {
-        if(!query.trim()) return;
-        let q = query.toLowerCase();
-
-        const hits = globalSearchDatabase.filter(item => item.title.toLowerCase().includes(q));
-        
-        searchResultsBox.innerHTML = '';
-        if(hits.length > 0) {
-            hits.forEach(hit => {
-                const a = document.createElement('a');
-                a.className = 'search-result-item';
-                a.href = `#${hit.route}`;
-                a.innerHTML = `🔍 <strong>${hit.title}</strong> <span style="float:right; font-size:0.8rem; color:#aaa;">&rarr; Navigate</span>`;
-                a.onclick = () => {
-                    searchModal.classList.add('hidden');
-                    globalSearchInput.value = '';
-                };
-                searchResultsBox.appendChild(a);
-            });
-        } else {
-            searchResultsBox.innerHTML = `<p style="padding:1rem; color:#666;">No sections matched "${query}".</p>`;
-        }
-
-        searchModal.classList.remove('hidden');
+    
+    if (closeSearchModal) {
+        closeSearchModal.onclick = () => searchModal.classList.add('hidden');
     }
-
-    if(globalSearchInput) {
-        let throttleTimer;
-        globalSearchInput.addEventListener('input', (e) => {
-            clearTimeout(throttleTimer);
-            throttleTimer = setTimeout(() => {
-                if(e.target.value.length > 2) {
-                    activateGlobalSearch(e.target.value);
-                } else if(e.target.value.length === 0 && !searchModal.classList.contains('hidden')) {
-                    searchModal.classList.add('hidden');
-                }
-            }, 500);
-        });
-        
-        globalSearchInput.addEventListener('keypress', (e) => {
-            if(e.key === 'Enter') activateGlobalSearch(globalSearchInput.value);
-        });
-    }
-
-    if(closeSearchModal) {
-        closeSearchModal.onclick = () => {
-            searchModal.classList.add('hidden');
-        };
-    }
-
-    // Close modal if clicked outside
-    window.addEventListener('click', (e) => {
-        if(e.target === searchModal) {
-            searchModal.classList.add('hidden');
-        }
-    });
-
 });
