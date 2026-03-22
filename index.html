@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Super Platform | Learn Smart, Score High</title>
+    <!-- Modern Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Glassy Navigation Bar -->
+    <nav class="navbar glass-effect">
+        <div class="nav-brand">
+            <div class="logo-icon"></div>
+            <div class="brand-text">
+                <h1>SSP</h1>
+                <span class="tagline">Learn Smart, Score High</span>
+            </div>
+        </div>
+        
+        <div class="nav-center">
+            <div class="search-container">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="globalSearchInput" placeholder="Search subjects, topics, videos...">
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <button class="menu-toggle" id="menuToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Side/Top Navigation Links (Desktop: below header or hidden in hamburger on mobile) -->
+    <div class="nav-links-container glass-effect" id="navLinksContainer">
+        <button class="nav-item active" data-target="home">Home</button>
+        <button class="nav-item" data-target="school">School (1-10)</button>
+        <button class="nav-item" data-target="inter">Intermediate</button>
+        <button class="nav-item" data-target="diploma">Diploma</button>
+        <button class="nav-item" data-target="btech">B.Tech</button>
+        <button class="nav-item" data-target="roadmap">Roadmaps</button>
+        <button class="nav-item" data-target="internships">Internships</button>
+        <button class="nav-item" data-target="tools">Tools</button>
+        <button class="nav-item" data-target="youtube">YouTube</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- =================== HOME SECTION =================== -->
+        <section id="home" class="spa-section active">
+            <div class="hero glass-effect gradient-border">
+                <h2 class="gradient-text">Welcome to your Educational Journey</h2>
+                <p>Master your subjects from Class 1 down to your first Professional Internship.</p>
+                <div class="hero-stats">
+                    <div class="stat-pill"><span class="highlight">8</span> Learning Hubs</div>
+                    <div class="stat-pill"><span class="highlight">100+</span> Subjects</div>
+                    <div class="stat-pill"><span class="highlight">Free</span> Forever</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card link-card blue-gradient" data-target="school">
+                    <div class="card-icon">📚</div>
+                    <h3>School (Class 1-10)</h3>
+                    <p>Mathematics, Science, English, Social Q&A.</p>
+                </div>
+                <div class="dash-card link-card green-gradient" data-target="inter">
+                    <div class="card-icon">🎓</div>
+                    <h3>Intermediate</h3>
+                    <p>MPC, BiPC, CEC Core materials.</p>
+                </div>
+                <div class="dash-card link-card blue-gradient" data-target="diploma">
+                    <div class="card-icon">🏫</div>
+                    <h3>Diploma</h3>
+                    <p>CSE, ECE, EEE, Civil Engineering.</p>
+                </div>
+                <div class="dash-card link-card green-gradient" data-target="btech">
+                    <div class="card-icon">💻</div>
+                    <h3>B.Tech</h3>
+                    <p>Deep dive into advanced tech branches.</p>
+                </div>
+                <div class="dash-card link-card blue-gradient" data-target="roadmap">
+                    <div class="card-icon">🗺️</div>
+                    <h3>B.Tech Roadmap</h3>
+                    <p>From Beginner to Advanced: C, C++, Java, Python.</p>
+                </div>
+                <div class="dash-card link-card green-gradient" data-target="internships">
+                    <div class="card-icon">💼</div>
+                    <h3>Internships</h3>
+                    <p>Discover opportunities in Software and Core.</p>
+                </div>
+                <div class="dash-card link-card blue-gradient" data-target="tools">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Tools</h3>
+                    <p>Calculate your SGPA and CGPA instantly.</p>
+                </div>
+                <div class="dash-card link-card green-gradient" data-target="youtube">
+                    <div class="card-icon">📺</div>
+                    <h3>YouTube Learning</h3>
+                    <p>Search and watch curated tutorials.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== SCHOOL SECTION =================== -->
+        <section id="school" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">School (Class 1-10)</h2>
+                <p>Select your class to begin learning.</p>
+            </div>
+            <div class="filter-controls">
+                <select id="schoolClassSelect" class="modern-select">
+                    <option value="" disabled selected>Select Class</option>
+                    <option value="10">Class 10</option>
+                    <option value="9">Class 9</option>
+                    <option value="8">Class 8</option>
+                    <!-- Add more up to Class 1 as needed -->
+                </select>
+            </div>
+            <div id="schoolSubjects" class="dynamic-grid hidden"></div>
+            <div id="schoolQA" class="qa-container hidden glass-effect"></div>
+        </section>
+
+        <!-- =================== INTERMEDIATE SECTION =================== -->
+        <section id="inter" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Intermediate Preparation</h2>
+                <p>Choose your pathway (MPC, BiPC, CEC).</p>
+            </div>
+            <div class="filter-controls">
+                <select id="interBranchSelect" class="modern-select">
+                    <option value="" disabled selected>Select Branch</option>
+                    <option value="MPC">MPC</option>
+                    <option value="BiPC">BiPC</option>
+                    <option value="CEC">CEC</option>
+                </select>
+            </div>
+            <div id="interSubjects" class="dynamic-grid hidden"></div>
+            <div id="interQA" class="qa-container hidden glass-effect"></div>
+        </section>
+
+        <!-- =================== DIPLOMA SECTION =================== -->
+        <section id="diploma" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Diploma Engineering</h2>
+                <p>Specialized core subjects and important questions.</p>
+            </div>
+            <div class="filter-controls">
+                <select id="diplomaBranchSelect" class="modern-select">
+                    <option value="" disabled selected>Select Branch</option>
+                    <option value="CSE">Computer Science (CSE)</option>
+                    <option value="ECE">Electronics (ECE)</option>
+                    <option value="EEE">Electrical (EEE)</option>
+                    <option value="Civil">Civil</option>
+                </select>
+            </div>
+            <div id="diplomaSubjects" class="dynamic-grid hidden"></div>
+            <div id="diplomaQA" class="qa-container hidden glass-effect"></div>
+        </section>
+
+        <!-- =================== B.TECH SECTION =================== -->
+        <section id="btech" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Bachelor of Technology (B.Tech)</h2>
+                <p>Advanced engineering topics and question banks.</p>
+            </div>
+            <div class="filter-controls">
+                <select id="btechBranchSelect" class="modern-select">
+                    <option value="" disabled selected>Select Specialization</option>
+                    <option value="CSE">CSE Core</option>
+                    <option value="CSE-AI">CSE - AI</option>
+                    <option value="CSE-AI&ML">CSE - AI & ML</option>
+                    <option value="CSE-AI&DS">CSE - AI & DS</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Civil">Civil Core</option>
+                </select>
+            </div>
+            <div id="btechSubjects" class="dynamic-grid hidden"></div>
+            <div id="btechQA" class="qa-container hidden glass-effect"></div>
+        </section>
+
+        <!-- =================== B.TECH ROADMAP =================== -->
+        <section id="roadmap" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Skills & Programming Roadmaps</h2>
+                <p>Step-by-step guides from Beginner to Advanced.</p>
+            </div>
+            <div class="filter-controls">
+                <select id="roadmapCourseSelect" class="modern-select">
+                    <option value="" disabled selected>Select a Skill/Course</option>
+                    <option value="C">C Language</option>
+                    <option value="C++">C++</option>
+                    <option value="Java">Java Masterclass</option>
+                    <option value="Python">Python & AI Basics</option>
+                    <option value="Web">Web Development</option>
+                    <option value="DSA">Data Structures & Algo</option>
+                </select>
+            </div>
+            <div id="roadmapContent" class="timeline-container hidden"></div>
+        </section>
+
+        <!-- =================== INTERNSHIPS =================== -->
+        <section id="internships" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Job & Internship Opportunities</h2>
+                <p>Kickstart your career with real-world experience.</p>
+            </div>
+            <div class="filter-controls tabs">
+                <button class="filter-btn active" data-filter="All">All Internships</button>
+                <button class="filter-btn" data-filter="Software">Software</button>
+                <button class="filter-btn" data-filter="Core Engineering">Core Engineering</button>
+            </div>
+            <div id="internshipGrid" class="dashboard-grid"></div>
+        </section>
+
+        <!-- =================== TOOLS SECTION =================== -->
+        <section id="tools" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">Academic Calculators</h2>
+                <p>Never miscalculate your grades again.</p>
+            </div>
+            
+            <div class="calculator-wrapper glass-effect">
+                <div class="calc-tabs">
+                    <button class="calc-tab active" data-calc="sgpa">SGPA Calculator</button>
+                    <button class="calc-tab" data-calc="cgpa">CGPA Calculator</button>
+                </div>
+                
+                <!-- SGPA Form -->
+                <div id="sgpaForm" class="calc-form active">
+                    <div class="form-instructions">Enter the Credits and standard Grades (O, A+, A, etc.) for each subject.</div>
+                    <div id="sgpaSubjectsList"></div>
+                    <button class="action-btn secondary-btn" id="addSgpaRowBtn">+ Add Subject</button>
+                    <div class="calc-footer">
+                        <button class="action-btn primary-btn" id="calcSgpaBtn">Calculate SGPA</button>
+                        <div class="result-display" id="sgpaResult">-</div>
+                    </div>
+                </div>
+
+                <!-- CGPA Form -->
+                <div id="cgpaForm" class="calc-form hidden">
+                    <div class="form-instructions">Enter your SGPA for each semester to compute your cumulative grade.</div>
+                    <div id="cgpaSemestersList"></div>
+                    <button class="action-btn secondary-btn" id="addCgpaRowBtn">+ Add Semester</button>
+                    <div class="calc-footer">
+                        <button class="action-btn primary-btn" id="calcCgpaBtn">Calculate CGPA</button>
+                        <div class="result-display" id="cgpaResult">-</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== YOUTUBE SECTION =================== -->
+        <section id="youtube" class="spa-section hidden">
+            <div class="section-header">
+                <h2 class="gradient-text">YouTube Learning Hub</h2>
+                <p>Discover top educational videos without the distraction.</p>
+            </div>
+            <div class="search-bar-mega">
+                <input type="text" id="ytSearchInput" placeholder="Search for concepts, e.g., 'React hooks tutorial'...">
+                <button id="ytSearchBtn" class="action-btn primary-btn">Search Videos</button>
+            </div>
+            <div id="ytLoader" class="loader hidden"></div>
+            <div id="ytGrid" class="dashboard-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- Global Search Modal/Overlay -->
+    <div id="searchModal" class="modal-overlay hidden">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h3>Global Search Results</h3>
+                <button class="close-btn" id="closeSearchModal">&times;</button>
+            </div>
+            <div id="searchResults" class="search-results-list"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
